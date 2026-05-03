@@ -1,0 +1,61 @@
+<div *ngIf="!loading && recipe" class="detail-container">
+  <button class="back-btn" routerLink="/">← Back to Recipes</button>
+  
+  <div class="detail-header">
+    <h1>{{ recipe.name }}</h1>
+    <p>by {{ recipe.creator }}</p>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      <div class="card">
+        <h3>📖 Story</h3>
+        <p>{{ recipe.story }}</p>
+      </div>
+      
+      <div class="card">
+        <h3>🛒 Ingredients</h3>
+        <ul>
+          <li *ngFor="let item of recipe.ingredients">{{ item }}</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3>👩‍🍳 Instructions</h3>
+        <ol>
+          <li *ngFor="let step of recipe.steps">{{ step }}</li>
+        </ol>
+      </div>
+    </div>
+    
+    <div class="detail-sidebar">
+      <div class="card">
+        <div class="info-item">
+          <span class="info-label">Mood:</span>
+          <span class="info-value">{{ getMoodEmoji(recipe.mood) }} {{ recipe.mood }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Story Rating:</span>
+          <span class="info-value stars-display">{{ getStars(recipe.storyRating) }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Prep Time:</span>
+          <span class="info-value">{{ recipe.prepTime || 'Not specified' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Cook Time:</span>
+          <span class="info-value">{{ recipe.cookTime || 'Not specified' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Added:</span>
+          <span class="info-value">{{ recipe.dateAdded | date }}</span>
+        </div>
+        <button class="delete-btn" (click)="deleteRecipe()">Delete Recipe</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">
+  <p>Loading recipe...</p>
+</div>

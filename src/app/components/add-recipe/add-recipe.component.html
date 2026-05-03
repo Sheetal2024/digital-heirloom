@@ -1,0 +1,111 @@
+<div class="form-container">
+  <div class="form-header">
+    <div class="header-icon">📝</div>
+    <h1>Add Family Recipe</h1>
+    <p>Preserve your family's culinary heritage</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()">
+    <!-- Basic Info -->
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">📋</span>
+        <h2>Basic Information</h2>
+      </div>
+      
+      <div class="form-group">
+        <label>Recipe Name <span class="required-star">*</span></label>
+        <input type="text" [(ngModel)]="recipe.name" name="name" required class="form-input" placeholder="e.g., Grandma's Sunday Sauce">
+      </div>
+
+      <div class="form-group">
+        <label>Creator <span class="required-star">*</span></label>
+        <input type="text" [(ngModel)]="recipe.creator" name="creator" required class="form-input" placeholder="e.g., Grandma Maria">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prep Time</label>
+          <input type="text" [(ngModel)]="recipe.prepTime" name="prepTime" class="form-input" placeholder="e.g., 20 mins">
+        </div>
+        
+        <div class="form-group">
+          <label>Cook Time</label>
+          <input type="text" [(ngModel)]="recipe.cookTime" name="cookTime" class="form-input" placeholder="e.g., 1 hour">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mood</label>
+        <select [(ngModel)]="recipe.mood" name="mood" class="form-select">
+          <option *ngFor="let mood of moods" [value]="mood">{{ mood }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Story Rating</label>
+        <div class="rating-stars">
+          <button type="button" *ngFor="let star of [1,2,3,4,5]" 
+                  (click)="updateRating(star)"
+                  class="star"
+                  [class.active]="star <= recipe.storyRating">★</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">📖</span>
+        <h2>The Story</h2>
+      </div>
+      
+      <div class="form-group">
+        <textarea rows="5" [(ngModel)]="recipe.story" name="story" class="form-textarea"
+                  placeholder="Share the memories behind this recipe..."></textarea>
+      </div>
+    </div>
+
+    <!-- Ingredients -->
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">🛒</span>
+        <h2>Ingredients</h2>
+      </div>
+      
+      <div class="items-container">
+        <div *ngFor="let ing of recipe.ingredients; let i = index; trackBy: trackByIndex" class="item-card">
+          <div class="item-number">{{ i + 1 }}</div>
+          <input type="text" [(ngModel)]="recipe.ingredients[i]" [name]="'ingredient_' + i" class="item-input" placeholder="Enter ingredient">
+          <button type="button" (click)="removeIngredient(i)" class="remove-btn" *ngIf="recipe.ingredients.length > 1">✕</button>
+        </div>
+      </div>
+      <button type="button" (click)="addIngredient()" class="add-btn">+ Add Ingredient</button>
+    </div>
+
+    <!-- Instructions -->
+    <div class="form-section">
+      <div class="section-title">
+        <span class="section-icon">👩‍🍳</span>
+        <h2>Instructions</h2>
+      </div>
+      
+      <div class="items-container">
+        <div *ngFor="let step of recipe.steps; let i = index; trackBy: trackByIndex" class="item-card">
+          <div class="item-number">{{ i + 1 }}</div>
+          <textarea rows="2" [(ngModel)]="recipe.steps[i]" [name]="'step_' + i" class="item-textarea" placeholder="Step {{ i + 1 }}"></textarea>
+          <button type="button" (click)="removeStep(i)" class="remove-btn" *ngIf="recipe.steps.length > 1">✕</button>
+        </div>
+      </div>
+      <button type="button" (click)="addStep()" class="add-btn">+ Add Step</button>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" routerLink="/" class="cancel-btn">Cancel</button>
+      <button type="submit" class="submit-btn" [disabled]="!recipe.name || !recipe.creator">
+        💾 Save Recipe
+      </button>
+    </div>
+  </form>
+</div>

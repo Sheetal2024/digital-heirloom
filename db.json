@@ -1,0 +1,48 @@
+{
+  "recipes": [
+    {
+      "id": "1",
+      "name": "Grandma's Sunday Sauce",
+      "creator": "Grandma Maria",
+      "creatorPhoto": "https://via.placeholder.com/50",
+      "mood": "Comforting",
+      "storyRating": 5,
+      "story": "Every Sunday, the entire family would gather at Nonna's house. The sauce would simmer for 6 hours.",
+      "ingredients": [
+        "2 cans tomatoes",
+        "6 cloves garlic",
+        "1 onion"
+      ],
+      "steps": [
+        "Brown the meat",
+        "Add garlic and onion",
+        "Add tomatoes and simmer"
+      ],
+      "prepTime": "20 mins",
+      "cookTime": "6 hours",
+      "audioUrl": null,
+      "imageUrl": "https://via.placeholder.com/400x200",
+      "dateAdded": "2024-01-15"
+    },
+    {
+      "name": "chapati",
+      "creator": "my mom",
+      "creatorPhoto": "https://via.placeholder.com/50",
+      "mood": "Comforting",
+      "storyRating": 3,
+      "story": "",
+      "ingredients": [
+        "fl",
+        "fl"
+      ],
+      "steps": [],
+      "prepTime": "10 min",
+      "cookTime": "5 min",
+      "audioUrl": null,
+      "imageUrl": "https://via.placeholder.com/400x200",
+      "dateAdded": "2026-04-04",
+      "id": "mMvGseVvG_Q"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

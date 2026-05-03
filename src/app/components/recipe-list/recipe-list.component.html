@@ -1,0 +1,78 @@
+<div class="dashboard-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-icon">📖</div>
+    <h1>Family Recipe Box</h1>
+    <p>Preserving family stories, one recipe at a time</p>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        placeholder="Search by recipe name or family member..."
+        class="search-input">
+      <button *ngIf="searchTerm" (click)="clearSearch()" class="clear-search">✕</button>
+    </div>
+
+    <!-- Mood Filters -->
+    <div class="mood-filters">
+      <button 
+        *ngFor="let mood of moods"
+        (click)="onMoodChange(mood)"
+        [class.active]="(selectedMood === 'all' ? 'All' : selectedMood) === mood"
+        class="mood-btn">
+        {{ getMoodEmoji(mood) }} {{ mood }}
+      </button>
+    </div>
+
+    <!-- Results Count -->
+    <div class="results-count" *ngIf="filteredRecipes.length > 0">
+      Found {{ filteredRecipes.length }} recipe{{ filteredRecipes.length === 1 ? '' : 's' }}
+    </div>
+  </div>
+
+  <!-- Recipes Grid -->
+  <div class="recipes-grid">
+    <div *ngFor="let recipe of filteredRecipes" 
+         class="recipe-card" 
+         (click)="viewRecipe(recipe.id)">
+      <div class="recipe-content">
+        <h3 class="recipe-title">{{ recipe.name }}</h3>
+        <p class="recipe-creator">
+          <span>👩‍🍳</span> {{ recipe.creator }}
+        </p>
+        
+        <div class="story-rating">
+          <span class="stars">{{ getStars(recipe.storyRating) }}</span>
+          <span class="rating-text">Story Rating</span>
+        </div>
+        
+        <p class="story-preview">{{ (recipe.story | slice:0:100) }}...</p>
+        
+        <div class="recipe-meta">
+          <span>⏱️ {{ recipe.prepTime || 'Not set' }}</span>
+          <span>🍳 {{ recipe.cookTime || 'Not set' }}</span>
+          <span>😊 {{ getMoodEmoji(recipe.mood) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredRecipes.length === 0" class="empty-state">
+    <div class="empty-icon">📭</div>
+    <h3>No recipes found</h3>
+    <p *ngIf="searchTerm || selectedMood !== 'all'">
+      No recipes match "{{ searchTerm }}" {{ selectedMood !== 'all' ? 'in ' + selectedMood + ' mood' : '' }}
+    </p>
+    <p *ngIf="!searchTerm && selectedMood === 'all'">
+      Your family recipe box is empty. Start preserving your memories!
+    </p>
+    <button class="add-first-btn" routerLink="/add">+ Add Your First Recipe</button>
+  </div>
+</div>
